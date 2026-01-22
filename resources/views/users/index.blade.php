@@ -6,13 +6,18 @@
             <div class="card card-warning card-outline mb-4">
                 <!--begin::Header-->
                 <div class="card-header">
+                    <h1>{{ auth()->user()->name }}</h1>
                     <div class="card-title">Add User</div>
                 </div>
                 <!--end::Header-->
                 <!--begin::Form-->
-                <form>
+                <form form action="{{ url('/users') }}" enctype="multipart/form-data" method="post">
+                    @csrf
                     <!--begin::Body-->
                     <div class="card-body">
+                        <div class>
+                            <input type="file" name="file">
+                        </div>
                         <div class="row mb-3">
                             <label for="inputName3" class="col-sm-2 col-form-label">Name</label>
                             <div class="col-sm-10">
